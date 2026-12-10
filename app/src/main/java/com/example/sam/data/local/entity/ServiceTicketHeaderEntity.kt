@@ -39,7 +39,10 @@ data class ServiceTicketHeaderEntity(
     val id: Long = 0,
 
     val customerId: Long,
-    val serviceAddress: String,
+    val deviceType: String,
+    val brand: String,
+    val model: String,
+    val serialNumber: String,
     val assignedTechnicianId: Long? = null,
     val reportedProblem: String,
     val status: TicketStatus = TicketStatus.NUEVO,

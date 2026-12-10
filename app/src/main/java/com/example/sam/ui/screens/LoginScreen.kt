@@ -17,29 +17,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.sam.ui.theme.*
 import com.example.sam.ui.viewmodel.LoginUiState
 import com.example.sam.ui.viewmodel.LoginValidationError
-import com.example.sam.ui.viewmodel.LoginViewModel
-
-@Composable
-fun LoginRoute(
-    modifier: Modifier = Modifier,
-    viewModel: LoginViewModel = viewModel()
-) {
-
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
-    LoginScreen(
-        modifier = modifier,
-        uiState = uiState,
-        onEmailChange = viewModel::onEmailChange,
-        onPasswordChange = viewModel::onPasswordChange,
-        onLoginClick = viewModel::validateInput
-    )
-}
 
 @Composable
 fun LoginScreen(
@@ -57,7 +37,7 @@ fun LoginScreen(
         LoginValidationError.PASSWORD_REQUIRED ->
             "Ingrese la contraseña"
 
-        null -> null
+        null -> if (uiState.authenticationError != null) "Correo o contraseña incorrectos" else null
     }
 
     Column(

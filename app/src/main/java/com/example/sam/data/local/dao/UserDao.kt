@@ -12,4 +12,7 @@ interface UserDao {
 
     @Query("SELECT * FROM users WHERE email = :email LIMIT 1")
     suspend fun findByEmail(email: String): UserEntity?
+
+    @Query("SELECT * FROM users WHERE role = 'TECNICO' AND isActive = 1 ORDER BY name")
+    suspend fun getTechnicians(): List<UserEntity>
 }
