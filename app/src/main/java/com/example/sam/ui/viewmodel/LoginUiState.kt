@@ -1,18 +1,20 @@
 package com.example.sam.ui.viewmodel
 
-data class LoginUiState(
-        val email: String = "",
-        val password: String = "",
-        val validationError: LoginValidationError? = null,
-        val authenticationError: LoginAuthenticationError? = null,
-        val isAuthenticated: Boolean = false
+import com.example.sam.data.local.entity.UserEntity
 
-        )
-enum class LoginValidationError{
-        EMAIL_REQUIRED,
-        PASSWORD_REQUIRED,
+data class LoginUiState(
+    val email: String = "",
+    val password: String = "",
+    val validationError: LoginValidationError? = null,
+    val authenticationError: LoginAuthenticationError? = null,
+    val user: UserEntity? = null
+)
+
+enum class LoginValidationError {
+    EMAIL_REQUIRED,
+    PASSWORD_REQUIRED
 }
 
-enum class LoginAuthenticationError{
-        INVALID_CREDENTIALS
+enum class LoginAuthenticationError {
+    INVALID_CREDENTIALS
 }

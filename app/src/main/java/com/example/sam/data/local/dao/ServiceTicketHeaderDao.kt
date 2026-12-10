@@ -21,6 +21,9 @@ interface ServiceTicketHeaderDao {
     @Query("SELECT * FROM service_ticket_headers ORDER BY createdAt DESC")
     suspend fun getAll(): List<ServiceTicketHeaderEntity>
 
+    @Query("SELECT * FROM service_ticket_headers WHERE assignedTechnicianId = :technicianId ORDER BY createdAt DESC")
+    suspend fun getByTechnician(technicianId: Long): List<ServiceTicketHeaderEntity>
+
     @Query("SELECT * FROM service_ticket_headers WHERE id = :ticketId")
     suspend fun getById(ticketId: Long): ServiceTicketHeaderEntity?
 }
