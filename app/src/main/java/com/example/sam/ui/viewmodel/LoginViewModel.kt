@@ -8,6 +8,7 @@ import com.example.sam.data.PasswordHasher
 import com.example.sam.data.SeedData
 import com.example.sam.data.local.database.DatabaseProvider
 import com.example.sam.data.local.entity.UserEntity
+import com.example.sam.data.repository.UserRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,7 +18,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class LoginViewModel(application: Application) : AndroidViewModel(application) {
-    private val users = DatabaseProvider.getDatabase(application).userDao()
+    private val dao = DatabaseProvider.getDatabase(application).userDao()
+    private val users = UserRepository(dao)
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
     private var loggingIn = false
@@ -57,7 +59,7 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     private suspend fun authenticate(email: String, password: String): UserEntity? {
         val debuggable = getApplication<Application>().applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-        if (debuggable) SeedData.insertTestUsers(users)
+        if (debuggable) SeedData.insertTestUsers(dao)
         return users.findByEmail(email.trim().lowercase())
             ?.takeIf { it.isActive && PasswordHasher.verify(password, it.passwordHash) }
     }
