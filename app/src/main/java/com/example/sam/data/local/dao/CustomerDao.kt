@@ -1,10 +1,10 @@
-package com.example.hvackservice.data.local.dao
+package com.example.sam.data.local.dao
 
 import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.Query
 import androidx.room3.Update
-import com.example.hvackservice.data.local.entity.CustomerEntity
+import com.example.sam.data.local.entity.CustomerEntity
 
 @Dao
 interface CustomerDao {

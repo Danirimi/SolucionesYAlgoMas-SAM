@@ -1,4 +1,4 @@
-package com.example.hvackservice.data.local.database
+package com.example.sam.data.local.database
 
 import android.content.Context
 import androidx.room3.Room
@@ -16,7 +16,7 @@ object DatabaseProvider {
             val instance =
                 Room.databaseBuilder<AppDatabase>(
                     context.applicationContext,
-                    "hvackservice.db"
+                    "sam.db"
                 )
                     .setDriver(AndroidSQLiteDriver())
                     .build()
