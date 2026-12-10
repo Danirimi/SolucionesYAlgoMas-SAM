@@ -1,5 +1,5 @@
 
-package com.example.hvackservice
+package com.example.sam
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,10 +11,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import androidx.room3.useReaderConnection
-import com.example.hvackservice.data.local.database.DatabaseProvider
-import com.example.hvackservice.ui.screens.LoginRoute
-import com.example.hvackservice.ui.screens.LoginScreen
-import com.example.hvackservice.ui.theme.HvackserviceTheme
+import com.example.sam.data.local.database.DatabaseProvider
+import com.example.sam.ui.screens.LoginRoute
+import com.example.sam.ui.screens.LoginScreen
+import com.example.sam.ui.theme.SAMTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -32,7 +32,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            HvackserviceTheme {
+            SAMTheme {
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->

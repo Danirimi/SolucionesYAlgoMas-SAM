@@ -1,4 +1,4 @@
-package com.example.hvackservice.ui.viewmodel
+package com.example.sam.ui.viewmodel
 
 data class LoginUiState(
         val email: String = "",

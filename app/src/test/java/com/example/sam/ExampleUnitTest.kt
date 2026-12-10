@@ -1,4 +1,4 @@
-package com.example.hvackservice
+package com.example.sam
 
 import org.junit.Test
 

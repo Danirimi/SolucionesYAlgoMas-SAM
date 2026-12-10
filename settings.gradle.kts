@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Hvackservice"
+rootProject.name = "SAM"
 include(":app")

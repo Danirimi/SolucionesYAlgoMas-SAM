@@ -1,4 +1,4 @@
-package com.example.hvackservice.ui.screens
+package com.example.sam.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -19,10 +19,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.hvackservice.ui.theme.*
-import com.example.hvackservice.ui.viewmodel.LoginUiState
-import com.example.hvackservice.ui.viewmodel.LoginValidationError
-import com.example.hvackservice.ui.viewmodel.LoginViewModel
+import com.example.sam.ui.theme.*
+import com.example.sam.ui.viewmodel.LoginUiState
+import com.example.sam.ui.viewmodel.LoginValidationError
+import com.example.sam.ui.viewmodel.LoginViewModel
 
 @Composable
 fun LoginRoute(
@@ -196,7 +196,7 @@ fun LoginScreen(
 @Preview(showBackground = true)
 @Composable
 fun LoginScreenPreview() {
-    HvackserviceTheme {
+    SAMTheme {
         LoginScreen()
     }
 }
